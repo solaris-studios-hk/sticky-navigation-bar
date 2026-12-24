@@ -1,0 +1,26 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*~
+
+# Dependencies / build artefacts
+node_modules/
+vendor/
+
+# Local config & secrets
+.env
+*.local
+
+# Release zips are attached to GitHub Releases, not committed
+*.zip
+
+# Logs & temp
+*.log
+tmp/
