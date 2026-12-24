@@ -1,0 +1,230 @@
+/**
+ * Sticky Navigation Bar — floating section navigation.
+ * Section links left, active item shaded, CTA button right.
+ * Colours are set from Settings → Sticky Navigation Bar via CSS variables.
+ */
+
+.sticky-navigation-bar {
+	--snb-nav-top: 0px;
+	--snb-accent: #0b4ea2;
+	--snb-text: #1b2a6b;
+	--snb-radius: 18px;
+
+	position: fixed;
+	top: var(--snb-nav-top);
+	left: 0;
+	right: 0;
+	z-index: 999; /* Below the WP admin bar and most modals. */
+	padding: 0.65rem 1rem 0;
+	pointer-events: none; /* Only the bar itself is interactive. */
+
+	/* Hidden state: slid up out of view. */
+	transform: translateY(-130%);
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		transform 0.32s ease,
+		opacity 0.32s ease,
+		visibility 0s linear 0.32s;
+}
+
+.sticky-navigation-bar.is-visible {
+	transform: translateY(0);
+	opacity: 1;
+	visibility: visible;
+	transition:
+		transform 0.32s ease,
+		opacity 0.32s ease;
+}
+
+/* The floating pill (Microsoft style). */
+.sticky-navigation-bar__inner {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 0.55rem 0.7rem 0.55rem 1.4rem;
+	background: #fff;
+	border-radius: var(--snb-radius);
+	box-shadow:
+		0 10px 34px rgba(6, 42, 99, 0.16),
+		0 2px 8px rgba(6, 42, 99, 0.08);
+	pointer-events: auto;
+}
+
+.sticky-navigation-bar.is-bg-translucent .sticky-navigation-bar__inner {
+	background: rgba(255, 255, 255, 0.88);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+}
+
+/* Shadow strength (Settings → Sticky Navigation Bar). */
+.sticky-navigation-bar.is-shadow-none .sticky-navigation-bar__inner {
+	box-shadow: none;
+	border: 1px solid rgba(11, 78, 162, 0.14);
+}
+.sticky-navigation-bar.is-shadow-light .sticky-navigation-bar__inner {
+	box-shadow: 0 4px 16px rgba(6, 42, 99, 0.10);
+}
+.sticky-navigation-bar.is-shadow-strong .sticky-navigation-bar__inner {
+	box-shadow:
+		0 18px 48px rgba(6, 42, 99, 0.28),
+		0 4px 14px rgba(6, 42, 99, 0.14);
+}
+
+/* Full-width variant. */
+.sticky-navigation-bar.is-style-fullwidth {
+	padding: 0;
+}
+.sticky-navigation-bar.is-style-fullwidth .sticky-navigation-bar__inner {
+	max-width: none;
+	border-radius: 0;
+	border-bottom: 1px solid rgba(11, 78, 162, 0.14);
+	box-shadow: 0 6px 24px rgba(6, 42, 99, 0.10);
+}
+
+/* Section links. */
+.sticky-navigation-bar__list {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	/* Narrow screens: one swipeable row, CTA stays pinned right. */
+	overflow-x: auto;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+
+.sticky-navigation-bar__list::-webkit-scrollbar {
+	display: none;
+}
+
+.sticky-navigation-bar__list li {
+	flex: 0 0 auto;
+	/* Themes often add global li margins (with a :last-child reset);
+	   without this the last item sits lower than the rest. */
+	margin: 0;
+	padding: 0;
+}
+
+.sticky-navigation-bar__link {
+	position: relative;
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0.55rem 0.8rem;
+	color: var(--snb-text);
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1.25;
+	/* Themes commonly underline links; the bar never should. */
+	text-decoration: none !important;
+	white-space: nowrap;
+	border-radius: max(6px, calc(var(--snb-radius) - 6px));
+	transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+
+.sticky-navigation-bar__number {
+	color: var(--snb-accent);
+	font-size: 0.82rem;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+}
+
+.sticky-navigation-bar__link:hover,
+.sticky-navigation-bar__link:focus-visible {
+	color: var(--snb-accent);
+	background: rgba(11, 78, 162, 0.06);
+	text-decoration: none !important;
+}
+
+.sticky-navigation-bar__link:focus-visible {
+	outline: 2px solid var(--snb-accent);
+	outline-offset: 2px;
+}
+
+/* Active section: the whole cell is shaded, no underline. */
+.sticky-navigation-bar__link.is-active {
+	color: var(--snb-text);
+	background: rgba(11, 78, 162, 0.12);
+	background: color-mix(in srgb, var(--snb-accent) 14%, white);
+	text-decoration: none !important;
+}
+
+
+/* CTA button, pinned right. */
+.sticky-navigation-bar__cta {
+	flex: 0 0 auto;
+	margin-left: auto;
+	padding: 0.72rem 1.35rem;
+	background: var(--snb-accent);
+	color: #fff;
+	font-size: 0.95rem;
+	font-weight: 700;
+	line-height: 1.25;
+	text-decoration: none !important;
+	white-space: nowrap;
+	border-radius: max(6px, calc(var(--snb-radius) - 6px));
+	transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.sticky-navigation-bar__cta:hover,
+.sticky-navigation-bar__cta:focus-visible {
+	color: #fff;
+	text-decoration: none !important;
+	filter: brightness(1.12);
+}
+
+.sticky-navigation-bar__cta:focus-visible {
+	outline: 2px solid var(--snb-accent);
+	outline-offset: 2px;
+}
+
+/* Smooth anchor jumps while the nav is present. */
+html:has(.sticky-navigation-bar) {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:has(.sticky-navigation-bar) {
+		scroll-behavior: auto;
+	}
+	.sticky-navigation-bar {
+		transition: none;
+	}
+}
+
+@media (max-width: 768px) {
+	.sticky-navigation-bar {
+		padding: 0.5rem 0.6rem 0;
+	}
+	.sticky-navigation-bar__inner {
+		padding: 0.45rem 0.5rem 0.45rem 0.8rem;
+	}
+	.sticky-navigation-bar__link {
+		padding: 0.5rem 0.55rem;
+		font-size: 0.88rem;
+	}
+	.sticky-navigation-bar__cta {
+		padding: 0.6rem 0.85rem;
+		font-size: 0.88rem;
+		border-radius: 10px;
+	}
+	.sticky-navigation-bar.hide-cta-mobile .sticky-navigation-bar__cta {
+		display: none;
+	}
+}
+
+@media print {
+	.sticky-navigation-bar {
+		display: none !important;
+	}
+}
